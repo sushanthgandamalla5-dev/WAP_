@@ -1,0 +1,146 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+* {
+    @apply box-border;
+}
+
+html {
+    @apply scroll-smooth;
+}
+
+body {
+    @apply bg-gradient-to-br from-wap-dark via-slate-900 to-black text-white font-sans antialiased;
+}
+
+/* Glassmorphism effect */
+.glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-lg;
+}
+
+.glass-effect-dark {
+    @apply bg-black/30 backdrop-blur-xl border border-white/10 rounded-lg;
+}
+
+/* Gradient text */
+.gradient-text {
+    @apply bg-gradient-to-r from-wap-primary via-wap-secondary to-wap-accent bg-clip-text text-transparent;
+}
+
+/* Smooth transitions */
+.smooth-transition {
+    @apply transition-all duration-300 ease-in-out;
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px rgba(0, 102, 204, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(0, 102, 204, 0.8);
+    }
+}
+
+.animate-glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    @apply w-2 h-2;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-600 rounded hover:bg-slate-500;
+}
+
+/* Button styles */
+.btn-primary {
+    @apply px-6 py-2 bg-gradient-to-r from-wap-primary to-wap-secondary text-white rounded-lg hover:shadow-lg smooth-transition font-semibold;
+}
+
+.btn-secondary {
+    @apply px-6 py-2 bg-slate-700 text-white rounded-lg hover:bg-slate-600 smooth-transition font-semibold;
+}
+
+.btn-outline {
+    @apply px-6 py-2 border-2 border-wap-primary text-wap-primary rounded-lg hover:bg-wap-primary hover:text-white smooth-transition font-semibold;
+}
+
+/* Card styles */
+.card {
+    @apply glass-effect p-6 rounded-xl;
+}
+
+.card-dark {
+    @apply glass-effect-dark p-6 rounded-xl;
+}
+
+/* Input styles */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    @apply bg-slate-800 border border-slate-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:border-wap-primary focus:ring-2 focus:ring-wap-primary/20 smooth-transition;
+}
+
+/* Badge styles */
+.badge-success {
+    @apply inline-block px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm font-semibold;
+}
+
+.badge-warning {
+    @apply inline-block px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-sm font-semibold;
+}
+
+.badge-danger {
+    @apply inline-block px-3 py-1 bg-red-500/20 text-red-400 rounded-full text-sm font-semibold;
+}
+
+.badge-info {
+    @apply inline-block px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm font-semibold;
+}
+
+/* Status indicators */
+.status-online {
+    @apply w-3 h-3 bg-green-500 rounded-full animate-pulse;
+}
+
+.status-offline {
+    @apply w-3 h-3 bg-red-500 rounded-full;
+}
+
+.status-idle {
+    @apply w-3 h-3 bg-yellow-500 rounded-full;
+}
+
+.status-maintenance {
+    @apply w-3 h-3 bg-blue-500 rounded-full animate-pulse;
+}
